@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScoreBoard Tracker Installer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 10%27%3E%3Crect width=%2710%27 height=%2710%27 rx=%272%27 fill=%27%23C83803%27/%3E%3C/svg%3E">
+<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+<style>
+  :root { --navy:#0B162A; --orange:#C83803; --card:#13203a; --text:#eef1f6; --muted:#aab4c6; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--navy); color:var(--text);
+         font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height:1.5; }
+  header { border-bottom:6px solid var(--orange); padding:36px 20px 28px; text-align:center; }
+  header h1 { margin:0 0 6px; font-size:2.1rem; letter-spacing:.5px; }
+  header p { margin:0; color:var(--muted); }
+  main { max-width:680px; margin:0 auto; padding:28px 20px 48px; }
+  .card { background:var(--card); border-radius:12px; padding:22px 24px; margin-bottom:20px; border:1px solid #22345a; }
+  h2 { margin:0 0 12px; font-size:1.15rem; color:var(--orange); text-transform:uppercase; letter-spacing:1px; }
+  ol { margin:0; padding-left:1.3em; } li { margin:6px 0; }
+  .install { text-align:center; }
+  .install .ver { color:var(--muted); font-size:.9rem; margin-top:10px; }
+  esp-web-install-button { --esp-tools-button-color:var(--orange); --esp-tools-button-text-color:#fff; --esp-tools-button-border-radius:8px; }
+  esp-web-install-button button[slot=activate] { font-size:1.1rem; font-weight:600; font-family:inherit; cursor:pointer; color:#fff; background:var(--orange); border:0; border-radius:8px; padding:14px 34px; }
+  esp-web-install-button button[slot=activate]:hover { background:#e04408; }
+  .trouble { border:2px solid var(--orange); }
+  .trouble h2 { color:#fff; }
+  .trouble strong { color:var(--orange); }
+  .note { color:var(--muted); font-size:.95rem; }
+  .unsupported { color:#ffd9cc; background:#3a1a10; border:1px solid var(--orange); border-radius:8px; padding:14px 16px; }
+  footer { text-align:center; color:var(--muted); font-size:.85rem; padding-bottom:30px; }
+  footer a { color:#ff8a5c; }
+  .board { border:2px solid #ffb38f; background:#2a1a12; }
+  .board h2 { color:#ffb38f; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ScoreBoard Tracker Installer</h1>
+  <p>Load the ScoreBoard Tracker app onto a Waveshare ESP32-S3 Touch LCD 5B in one click.</p>
+</header>
+<main>
+  <section class="card board">
+    <h2>Only for this board</h2>
+    <p style="margin:0">This installer works <strong>only</strong> with the <strong>Waveshare ESP32-S3-Touch-LCD-5B</strong>
+    (5-inch, <strong>1024&times;600</strong> pixels, touch). Other boards, including the 7-inch, the 800&times;480 versions,
+    and boards without touch, won't work and could be left blank.</p>
+  </section>
+  <section class="card">
+    <h2>Steps</h2>
+    <ol>
+      <li>Use <strong>Chrome or Edge</strong> on a computer (not a phone or tablet).</li>
+      <li>Use a <strong>USB-C data cable</strong> (some cables are charge-only).</li>
+      <li>Plug the board into your computer.</li>
+      <li>Click <strong>Install</strong> below and pick the board's USB port.</li>
+      <li>Wait about a minute. The board restarts into the scoreboard when it's done.</li>
+    </ol>
+  </section>
+
+  <section class="card install">
+    <esp-web-install-button manifest="manifest.json">
+      <button slot="activate">Install ScoreBoard Tracker</button>
+      <span slot="unsupported" class="unsupported">
+        This browser can't install to a board. Please open this page in <strong>Chrome or Edge on a computer</strong>
+        (Safari, Firefox and phones don't work).
+      </span>
+      <span slot="not-allowed" class="unsupported">
+        This page must be opened over <strong>https</strong>. Use the link from the project's GitHub page.
+      </span>
+    </esp-web-install-button>
+    <div class="ver">Version 1.1.0 &middot; this erases the board and installs a fresh copy</div>
+  </section>
+
+  <section class="card trouble" id="trouble">
+    <h2>Won't connect?</h2>
+    <p style="margin:0">
+      Unplug the board, <strong>hold the BOOT button</strong> while you plug it back in, then click
+      <strong>Install</strong> again. Also try a different USB cable or port.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>After it installs</h2>
+    <p class="note" style="margin:0">
+      Wi-Fi gets set up on the board itself after the install: the screen shows a setup hotspot name and password to join from your phone, then you pick your home Wi-Fi.
+      Once it's running, the board updates itself from GitHub, so you won't need this page again.
+    </p>
+  </section>
+</main>
+<footer>
+  <a href="https://github.com/cbearsfan23/ScoreBoardTracker">ScoreBoardTracker on GitHub</a>
+</footer>
+
+<script>
+// ESP Web Tools has no slot or event for its error screen, so this best-effort helper
+// adds the BOOT-button tip to it. If the library's internals change it does nothing.
+(function () {
+  var TIP_ID = "sbt-boot-tip";
+  function addTip(dlg) {
+    try {
+      var root = dlg.shadowRoot; if (!root || root.getElementById(TIP_ID)) return;
+      var msg = root.querySelector("ewt-page-message"); if (!msg) return;
+      var heading = root.querySelector('[slot="headline"]');
+      if (!heading || heading.textContent.trim() !== "Error") return;
+      var tip = document.createElement("div");
+      tip.id = TIP_ID; tip.slot = "content";
+      tip.style.cssText = "margin-top:16px;padding:12px 14px;border:2px solid #C83803;border-radius:8px;font-size:14px;line-height:1.4";
+      tip.innerHTML = "<strong>Tip:</strong> unplug the board, hold the <strong>BOOT</strong> button while plugging it back in, " +
+                      "close this box, then click <strong>Install</strong> again.";
+      msg.insertAdjacentElement("afterend", tip);
+    } catch (e) { /* ignore */ }
+  }
+  new MutationObserver(function (muts) {
+    muts.forEach(function (m) { m.addedNodes.forEach(function (n) {
+      if (n.nodeName === "EWT-INSTALL-DIALOG") {
+        var t = setInterval(function () { if (!n.isConnected) clearInterval(t); else addTip(n); }, 300);
+      }
+    }); });
+  }).observe(document.body, { childList: true });
+})();
+</script>
+</body>
+</html>
